@@ -1,0 +1,7 @@
+*
+!code/
+!code/**
+code/**/__pycache__/
+code/**/*.pyc
+!deployment/
+!deployment/Dockerfile

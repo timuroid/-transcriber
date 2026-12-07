@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="local-token" content="__TOKEN__">
+  <title>Локальная запись и транскрибация встреч</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Локальная запись встречи</h1>
+  <p class="note">Откройте встречу в соседней вкладке Chrome. После входа нажмите «Начать запись», выберите вкладку встречи и включите «Передавать звук вкладки». Микрофон и камера сервиса не используются.</p>
+  <label>Ссылка на встречу<input id="url" type="url" placeholder="https://dion.vc/event/…" required></label>
+  <label>Число говорящих, если известно<input id="speakers" type="number" min="1" max="20" placeholder="Определить автоматически"></label>
+  <button id="open">Открыть встречу</button>
+  <button id="start">Начать запись</button>
+  <button id="stop" disabled>Остановить и расшифровать</button>
+  <p id="status" role="status">Готово к записи.</p>
+  <h2>Результат</h2>
+  <div id="result">После обработки здесь появятся реплики с участниками и временем.</div>
+  <p class="note">Обработка выполняется локально. Записи и расшифровки сохраняются в папке <code>project_files/jobs</code> этого проекта.</p>
+</main>
+</body>
+</html>

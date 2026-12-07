@@ -1,0 +1,46 @@
+services:
+  transcriber:
+    image: meeting-transcriber:1.0.0-rc.1
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    shm_size: 512mb
+    tmpfs:
+      - /tmp:mode=1777,size=536870912
+      - /home/transcriber/.cache:uid=10001,gid=10001,mode=0700,size=134217728
+      - /home/transcriber/.config:uid=10001,gid=10001,mode=0700,size=134217728
+    environment:
+      MEETING_PROFILE: "${MEETING_PROFILE:?Set MEETING_PROFILE}"
+      MEETING_DATA_DIR: /data
+      ADMIN_BIND: 0.0.0.0
+      ADMIN_PORT: 8784
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-dion-admin}"
+      ADMIN_PASSWORD_FILE: /run/secrets/transcriber_password
+      ADMIN_SECURE_COOKIE: "${ADMIN_SECURE_COOKIE:-false}"
+    volumes:
+      - data:/data
+    secrets:
+      - transcriber_password
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8784/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 4
+    logging:
+      options:
+        max-size: "20m"
+        max-file: "4"
+
+volumes:
+  data:
+
+secrets:
+  transcriber_password:
+    file: "${PASSWORD_HOST_FILE:?Set PASSWORD_HOST_FILE}"

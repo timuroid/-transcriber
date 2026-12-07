@@ -1,0 +1,28 @@
+services:
+  transcriber:
+    ports:
+      - "127.0.0.1:${HOST_PORT:?Set HOST_PORT}:8784"
+    environment:
+      EXCHANGE_URL: "${EXCHANGE_URL:-}"
+      MEETING_TRIGGER: mail
+      MAIL_INITIAL_LOOKBACK_DAYS: "${MAIL_INITIAL_LOOKBACK_DAYS:-14}"
+      MAX_CONCURRENT_MEETINGS: "${MAX_CONCURRENT_MEETINGS:-2}"
+      MEETING_HEADLESS: "true"
+      MEETING_WEBEX_HEADLESS: "${MEETING_WEBEX_HEADLESS:-true}"
+      MEETING_BROWSER_CHANNEL: ""
+      ASR_BACKEND: "${ASR_BACKEND:-gigaam}"
+      GIGAAM_MODEL_DIR: /models/gigaam-v4
+      ASR_MODEL: /models/whisper-small
+    volumes:
+      - type: bind
+        source: "${MODELS_HOST_DIR:-../models}"
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${MODELS_HOST_DIR:-../models}/wespeaker/model.onnx"
+        target: /home/transcriber/.wespeaker/en/model.onnx
+        read_only: true
+        bind:
+          create_host_path: false

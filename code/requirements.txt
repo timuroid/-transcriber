@@ -1,0 +1,14 @@
+faster-whisper==1.2.1
+gigaam @ https://github.com/salute-developers/GigaAM/archive/e9bbf2e773eedd217c6f0d3b89b9728c41332b7d.tar.gz
+diarize==0.1.2
+av<19
+playwright==1.63.0
+exchangelib==5.6.0
+cryptography==50.0.2
+icalendar==6.3.2
+python-dotenv==1.2.2
+requests==2.34.2
+starlette==1.7.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+httpx==0.28.1
